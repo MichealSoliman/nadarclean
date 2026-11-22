@@ -162,6 +162,59 @@ function buildHomePage() {
     </div>
   </section>
 
+  <!-- Interactive Quick WhatsApp Quote Builder -->
+  <section class="relative -mt-10 z-20 pb-12">
+    <div class="container-custom max-w-5xl">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-teal-700/15">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 text-right lg:max-w-xs">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-mint px-2.5 py-1 rounded-full">
+              ⚡ تسعير مباشر وسريع
+            </span>
+            <h3 class="text-xl font-extrabold text-emerald-800">احسب عرض سعرك بجدة</h3>
+            <p class="text-xs text-muted-500">حدد الخدمة وحيّك لنجهز لك عرض سعر فوري عبر واتساب.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full flex-grow">
+            <!-- Service Select -->
+            <div>
+              <label for="quote-service" class="block text-xs font-bold text-charcoal mb-1.5 text-right">نوع الخدمة:</label>
+              <select id="quote-service" class="w-full text-xs sm:text-sm bg-ivory-100 border border-charcoal/10 rounded-xl px-3 py-2.5 text-charcoal focus:ring-2 focus:ring-teal-700 focus:outline-none">
+                <option value="تنظيف منازل وفلل">تنظيف منازل وفلل</option>
+                <option value="تنظيف شقق">تنظيف شقق سكنية</option>
+                <option value="غسيل كنب ومجالس">غسيل كنب ومجالس</option>
+                <option value="غسيل سجاد وموكيت">غسيل سجاد وموكيت</option>
+                <option value="تنظيف بعد التشطيب">تنظيف بعد التشطيب</option>
+                <option value="جلي وتلميع رخام">جلي وتلميع رخام</option>
+                <option value="تنظيف مكيفات سبليت">غسيل وتنظيف مكيفات</option>
+                <option value="تنظيف عميق تفصيلي">تنظيف عميق شامل</option>
+              </select>
+            </div>
+
+            <!-- Neighborhood Select -->
+            <div>
+              <label for="quote-district" class="block text-xs font-bold text-charcoal mb-1.5 text-right">المنطقة في جدة:</label>
+              <select id="quote-district" class="w-full text-xs sm:text-sm bg-ivory-100 border border-charcoal/10 rounded-xl px-3 py-2.5 text-charcoal focus:ring-2 focus:ring-teal-700 focus:outline-none">
+                <option value="شمال جدة (أبحر، الشاطئ، المحمدية، النعيم)">شمال جدة (أبحر، الشاطئ، المحمدية...)</option>
+                <option value="وسط جدة (الروضة، السلامة، الزهراء، الحمراء)">وسط جدة (الروضة، السلامة، الزهراء...)</option>
+                <option value="شرق وجنوب جدة (الصفا، المروة، السامر، التيسير)">شرق وجنوب جدة (الصفا، السامر...)</option>
+                <option value="حي آخر بمدينة جدة">حي آخر داخل جدة</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="sm:col-span-2 lg:col-span-1 flex items-end">
+              <a id="quote-submit-btn" href="${WHATSAPP_URL}?text=${encodeURIComponent('السلام عليكم، أريد عرض سعر لخدمة تنظيف منازل وفلل في شمال جدة (أبحر، الشاطئ، المحمدية، النعيم)')}" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-2.5 text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:bg-teal-700">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.073.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1 1.024z"/></svg>
+                <span>طلب تسعيرة واتساب</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Services Grid Section -->
   <section id="services-overview" class="py-20 bg-white border-y border-charcoal/5">
     <div class="container-custom">

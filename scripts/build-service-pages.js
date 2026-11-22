@@ -272,9 +272,9 @@ const servicePagesData = {
 
     'curtain-cleaning': {
     "slug": "curtain-cleaning",
-    "titleTag": "غسيل ستائر بجدة — نضار | تنظيف ستائر بالبخار في مكانها",
+    "titleTag": "شركة تنظيف ستائر بجدة — نضار | غسيل الستائر بالبخار في مكانها",
     "metaDesc": "شركة غسيل ستائر بجدة من نضار: تنظيف وتعقيم الستائر بالبخار في مكانها دون فك، أو الفك والكي وإعادة التركيب. تبدأ الأسعار من 150 ريال. احجز خدمتك.",
-    "targetKeyword": "غسيل ستائر بجدة",
+    "targetKeyword": "شركة تنظيف ستائر بجدة",
     "h1": "غسيل ستائر بجدة — تنظيف عميق وتعقيم حراري بالبخار للأقمشة في مكانها دون فك أو إتلاف",
     "heroImg": "/assets/images/services/steam-cleaning.webp",
     "heroAlt": "تنظيف وتعقيم ستائر الصالونات بالبخار الجاف في مكانها بجدة بواسطة فني نضار",
@@ -396,9 +396,9 @@ const servicePagesData = {
 
     'glass-facade-cleaning': {
     "slug": "glass-facade-cleaning",
-    "titleTag": "تنظيف واجهات زجاجية بجدة — نضار | غسيل واجهات وكلادينج",
+    "titleTag": "شركة تنظيف واجهات زجاج بجدة — نضار | غسيل واجهات وكلادينج المباني",
     "metaDesc": "شركة تنظيف واجهات زجاجية بجدة من نضار: غسيل زجاج المباني والشركات والفلل، إزالة أملاح الرطوبة والغبار بمعدات احترافية. تبدأ الأسعار من 150 ريال.",
-    "targetKeyword": "تنظيف واجهات زجاجية بجدة",
+    "targetKeyword": "شركة تنظيف واجهات زجاج بجدة",
     "h1": "تنظيف واجهات زجاجية بجدة — غسيل احترافي للزجاج والكلادينج وإزالة أملاح الساحل والأتربة العالقة",
     "heroImg": "/assets/images/services/building-cleaning.webp",
     "heroAlt": "فريق نضار أثناء تنظيف الواجهات الزجاجية الخارجية لمبنى تجاري بجدة",
@@ -2370,8 +2370,27 @@ function buildSingleServicePage(data) {
     </div>
   </section>
 
+  <!-- Quick Table of Contents / Anchor Bar -->
+  <section class="bg-white border-b border-charcoal/10 py-3.5 sticky top-16 z-30 shadow-xs backdrop-blur-md bg-white/95">
+    <div class="container-custom">
+      <div class="flex items-center gap-2 overflow-x-auto py-1 text-xs sm:text-sm font-bold text-muted-500 whitespace-nowrap">
+        <span class="text-emerald-800 flex items-center gap-1.5 pl-2 border-l border-charcoal/10 flex-shrink-0">
+          <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+          <span>فهرس الصفحة:</span>
+        </span>
+        <a href="#service-scope" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">ماذا تشمل</a>
+        <a href="#service-steps" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">خطوات التنفيذ</a>
+        ${data.uniqueAngle ? '<a href="#service-angle" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">المزايا والاعتماد</a>' : ''}
+        <a href="#service-pricing" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">معايير الأسعار</a>
+        <a href="#service-areas" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">أحياء جدة</a>
+        <a href="#service-tips" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">إرشادات التحضير</a>
+        <a href="#service-faqs" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">الأسئلة الشائعة</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Scope of Work Section -->
-  <section class="py-20 bg-white border-b border-charcoal/5">
+  <section id="service-scope" class="py-20 bg-white border-b border-charcoal/5">
     <div class="container-custom">
       <div class="max-w-3xl mb-12 text-right">
         <span class="badge-tag mb-3">تفاصيل الخدمة</span>
@@ -2401,7 +2420,7 @@ function buildSingleServicePage(data) {
   </section>
 
   <!-- Execution Steps Section -->
-  <section class="py-20 bg-ivory-100 border-b border-charcoal/5">
+  <section id="service-steps" class="py-20 bg-ivory-100 border-b border-charcoal/5">
     <div class="container-custom">
       <div class="max-w-3xl mb-12 text-right">
         <span class="badge-tag mb-3">آلية التنفيذ</span>
@@ -2428,7 +2447,7 @@ function buildSingleServicePage(data) {
 
   ${data.uniqueAngle ? `
   <!-- Unique Angle Section -->
-  <section class="py-20 bg-white border-b border-charcoal/5">
+  <section id="service-angle" class="py-20 bg-white border-b border-charcoal/5">
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
@@ -2472,7 +2491,7 @@ function buildSingleServicePage(data) {
   ` : ''}
 
   <!-- Pricing Factors & Neighborhoods Section -->
-  <section class="py-20 bg-ivory-100 border-b border-charcoal/5">
+  <section id="service-pricing" class="py-20 bg-ivory-100 border-b border-charcoal/5">
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 text-right">
         
@@ -2515,7 +2534,7 @@ function buildSingleServicePage(data) {
   </section>
 
   <!-- Preparation Tips Section -->
-  <section class="py-16 bg-white border-b border-charcoal/5">
+  <section id="service-tips" class="py-16 bg-white border-b border-charcoal/5">
     <div class="container-custom max-w-4xl text-right">
       <div class="bg-gradient-to-r from-mint/60 to-ivory-100 p-8 rounded-3xl border border-teal-700/10 space-y-4">
         <h3 class="text-xl font-bold text-emerald-800 flex items-center gap-2">
@@ -2530,7 +2549,7 @@ function buildSingleServicePage(data) {
   </section>
 
   <!-- Service FAQs Section -->
-  <section class="py-20 bg-ivory-100 border-b border-charcoal/5">
+  <section id="service-faqs" class="py-20 bg-ivory-100 border-b border-charcoal/5">
     <div class="container-custom max-w-4xl text-right">
       <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
         <span class="badge-tag">الأسئلة الشائعة</span>
@@ -2632,6 +2651,8 @@ function buildSingleServicePage(data) {
   writeHtml(outputPath, html);
 }
 
+module.exports = { servicePagesData, buildSingleServicePage };
+
 function run() {
   const count = Object.keys(servicePagesData).length;
   console.log(`Building ${count} individual service pages...`);
@@ -2641,4 +2662,7 @@ function run() {
   console.log(`All ${count} service pages generated successfully!`);
 }
 
-run();
+if (require.main === module) {
+  run();
+}
+

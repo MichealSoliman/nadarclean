@@ -676,6 +676,7 @@ function wrapPage({ title, description, canonicalPath, schemaJson, content, hero
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
   <title>${title}</title>
   <meta name="description" content="${description}">
   ${noIndex ? '<meta name="robots" content="noindex, nofollow">\n  <link rel="canonical" href="' + fullCanonical + '">' : is404 ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${fullCanonical}">`}
@@ -697,6 +698,7 @@ function wrapPage({ title, description, canonicalPath, schemaJson, content, hero
 
   <!-- Icons & Webmanifest -->
   <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/images/brand/favicon.svg">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#123F3A">
 
@@ -714,6 +716,7 @@ function wrapPage({ title, description, canonicalPath, schemaJson, content, hero
   ${schemaJson ? `<script type="application/ld+json">${JSON.stringify(schemaJson, null, 2)}</script>` : ''}
 </head>
 <body class="bg-ivory-100 text-charcoal font-sans antialiased min-h-screen flex flex-col">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-emerald-800 focus:text-white focus:rounded-xl focus:shadow-float">تخطي إلى المحتوى الرئيسي</a>
   ${renderHeader(canonicalPath)}
 
   <main id="main-content" class="flex-grow">
