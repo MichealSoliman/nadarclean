@@ -350,4 +350,20 @@ function initQuoteAndContactForms() {
       }
     });
   });
+
+  // Fast WhatsApp Quote Selector on Homepage
+  const quoteService = document.getElementById('quote-service');
+  const quoteDistrict = document.getElementById('quote-district');
+  const quoteSubmitBtn = document.getElementById('quote-submit-btn');
+
+  if (quoteService && quoteDistrict && quoteSubmitBtn) {
+    const updateQuoteWhatsAppLink = () => {
+      const sVal = quoteService.value;
+      const dVal = quoteDistrict.value;
+      const msg = `السلام عليكم، أريد عرض سعر لخدمة ${sVal} في ${dVal}`;
+      quoteSubmitBtn.href = `${SITE_WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`;
+    };
+    quoteService.addEventListener('change', updateQuoteWhatsAppLink);
+    quoteDistrict.addEventListener('change', updateQuoteWhatsAppLink);
+  }
 }
