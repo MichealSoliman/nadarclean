@@ -18,6 +18,9 @@ const contentPages = [
   { path: 'privacy-policy/index.html', loc: `${SITE_URL}/privacy-policy/`, priority: '0.3', changefreq: 'yearly' },
   { path: 'terms-and-conditions/index.html', loc: `${SITE_URL}/terms-and-conditions/`, priority: '0.3', changefreq: 'yearly' },
 
+  // Services hub
+  { path: 'services/index.html', loc: `${SITE_URL}/services/`, priority: '0.9', changefreq: 'weekly' },
+
   // 18 Published Service pages
   { path: 'house-cleaning/index.html', loc: `${SITE_URL}/house-cleaning/`, priority: '0.9', changefreq: 'weekly' },
   { path: 'villa-cleaning/index.html', loc: `${SITE_URL}/villa-cleaning/`, priority: '0.9', changefreq: 'weekly' },
@@ -47,34 +50,71 @@ const contentPages = [
   { path: 'blog/post-construction-cleaning-jeddah/index.html', loc: `${SITE_URL}/blog/post-construction-cleaning-jeddah/`, priority: '0.7', changefreq: 'monthly' }
 ];
 
+const crypto = require('crypto');
+
+// سجل بصمات المحتوى: تاريخ lastmod يتغير فقط عند تغيّر محتوى الصفحة الفعلي
+// (وليس مع كل عملية build) حتى يثق Google في هذا التاريخ.
+const LASTMOD_DB = path.join(__dirname, 'sitemap-lastmod.json');
+
+function contentFingerprint(html) {
+  const pick = (re) => ((html.match(re) || [])[1] || '');
+  const title = pick(/<title>([\s\S]*?)<\/title>/);
+  const desc = pick(/<meta name="description" content="([^"]*)"/);
+  const main = pick(/<main[^>]*>([\s\S]*?)<\/main>/);
+  const normalized = (title + '|' + desc + '|' + main).replace(/\s+/g, ' ').trim();
+  return crypto.createHash('sha1').update(normalized).digest('hex');
+}
+
+function escapeXml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function buildSitemap() {
   const today = new Date().toISOString().split('T')[0];
+  const db = fs.existsSync(LASTMOD_DB) ? JSON.parse(fs.readFileSync(LASTMOD_DB, 'utf8')) : {};
 
   const urlElements = contentPages.map(page => {
     const fullPath = path.join(ROOT_DIR, page.path);
     let lastmod = today;
+    let imageXml = '';
     if (fs.existsSync(fullPath)) {
-      const stat = fs.statSync(fullPath);
-      lastmod = stat.mtime.toISOString().split('T')[0];
+      const html = fs.readFileSync(fullPath, 'utf8');
+      const hash = contentFingerprint(html);
+      const prev = db[page.path];
+      if (prev && prev.hash === hash) {
+        lastmod = prev.lastmod;
+      } else {
+        db[page.path] = { hash, lastmod: today };
+      }
+      const ogImage = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
+      const ogTitle = (html.match(/<title>([^<]+)<\/title>/) || [])[1];
+      if (ogImage) {
+        imageXml = `
+    <image:image>
+      <image:loc>${escapeXml(ogImage)}</image:loc>${ogTitle ? `
+      <image:title>${escapeXml(ogTitle)}</image:title>` : ''}
+    </image:image>`;
+      }
     }
 
     return `  <url>
     <loc>${page.loc}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
+    <priority>${page.priority}</priority>${imageXml}
   </url>`;
   });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urlElements.join('\n')}
 </urlset>
 `;
 
+  fs.writeFileSync(LASTMOD_DB, JSON.stringify(db, null, 2) + '\n', 'utf8');
   const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
   fs.writeFileSync(sitemapPath, xml, 'utf8');
-  console.log(`Generated: sitemap.xml with ${contentPages.length} URLs and real lastmod dates.`);
+  console.log(`Generated: sitemap.xml with ${contentPages.length} URLs (content-based lastmod + image entries).`);
 }
 
 buildSitemap();

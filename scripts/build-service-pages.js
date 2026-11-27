@@ -2172,7 +2172,98 @@ const servicePagesData = {
   },
 };
 
-function buildSingleServicePage(data) {
+/**
+ * أقسام اختيارية لتعميق محتوى صفحات الخدمات (تظهر فقط إذا وُجدت بياناتها)
+ *  - guideSections: [{ id?, h2, paras: [], bullets?: [], ordered?: bool }]  محتوى إرشادي معمق يغطي صيغ البحث المختلفة
+ *  - comparison:    { title, intro, headers: [], rows: [[]], note? }        جدول مقارنة (مرشح قوي لمقتطفات Google)
+ *  - priceTable:    { title, intro, rows: [{ item, price, note? }], note? } جدول أسعار — الصفوف بلا سعر لا تُعرض،
+ *                   والقسم كله يختفي إن لم يوجد أي سعر (لا نعرض أسعاراً غير مؤكدة من صاحب النشاط)
+ */
+function renderGuideSections(sections) {
+  if (!sections || !sections.length) return '';
+  return `
+  <!-- In-depth Guide Sections -->
+  <section id="service-guide" class="py-20 bg-white border-b border-charcoal/5">
+    <div class="container-custom max-w-4xl text-right space-y-14">
+      ${sections.map(sec => `
+      <article${sec.id ? ` id="${sec.id}"` : ''} class="space-y-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-800 leading-snug">${sec.h2}</h2>
+        ${(sec.paras || []).map(p => `<p class="text-base text-muted-500 leading-loose text-justify">${p}</p>`).join('')}
+        ${sec.bullets && sec.bullets.length ? `
+        <${sec.ordered ? 'ol' : 'ul'} class="space-y-2.5 text-sm md:text-base text-charcoal pr-5 ${sec.ordered ? 'list-decimal' : 'list-disc'} marker:text-teal-700 marker:font-bold leading-relaxed">
+          ${sec.bullets.map(b => `<li>${b}</li>`).join('')}
+        </${sec.ordered ? 'ol' : 'ul'}>` : ''}
+        ${sec.after ? `<p class="text-base text-muted-500 leading-loose text-justify">${sec.after}</p>` : ''}
+      </article>`).join('')}
+    </div>
+  </section>`;
+}
+
+function renderComparison(cmp) {
+  if (!cmp || !cmp.rows || !cmp.rows.length) return '';
+  return `
+  <!-- Comparison Table -->
+  <section id="service-compare" class="py-20 bg-ivory-100 border-b border-charcoal/5">
+    <div class="container-custom max-w-5xl text-right">
+      <div class="max-w-3xl mb-8 space-y-2">
+        <span class="badge-tag">مقارنة سريعة</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-800">${cmp.title}</h2>
+        ${cmp.intro ? `<p class="text-muted-500 text-sm leading-relaxed">${cmp.intro}</p>` : ''}
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-charcoal/10 bg-white shadow-soft">
+        <table class="w-full text-sm text-right min-w-[640px]">
+          <thead class="bg-mint text-emerald-800">
+            <tr>${cmp.headers.map(h => `<th scope="col" class="p-4 font-bold">${h}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${cmp.rows.map((row, i) => `<tr class="${i % 2 ? 'bg-ivory-100/60' : 'bg-white'} border-t border-charcoal/5">${row.map((cell, ci) => ci === 0 ? `<th scope="row" class="p-4 font-bold text-emerald-800 align-top">${cell}</th>` : `<td class="p-4 text-muted-500 leading-relaxed align-top">${cell}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      ${cmp.note ? `<p class="text-xs text-muted-500 mt-4">${cmp.note}</p>` : ''}
+    </div>
+  </section>`;
+}
+
+function renderPriceTable(pt) {
+  if (!pt || !pt.rows) return '';
+  const rows = pt.rows.filter(r => r.price);
+  if (!rows.length) return '';
+  return `
+  <!-- Price Table -->
+  <section id="service-prices" class="py-20 bg-white border-b border-charcoal/5">
+    <div class="container-custom max-w-4xl text-right">
+      <div class="max-w-3xl mb-8 space-y-2">
+        <span class="badge-tag">قائمة الأسعار</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-800">${pt.title}</h2>
+        ${pt.intro ? `<p class="text-muted-500 text-sm leading-relaxed">${pt.intro}</p>` : ''}
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-charcoal/10 shadow-soft">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-emerald-800 text-white">
+            <tr><th scope="col" class="p-4 font-bold">نوع الخدمة / المساحة</th><th scope="col" class="p-4 font-bold">السعر يبدأ من</th><th scope="col" class="p-4 font-bold hidden sm:table-cell">ملاحظات</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => `<tr class="${i % 2 ? 'bg-ivory-100/60' : 'bg-white'} border-t border-charcoal/5"><th scope="row" class="p-4 font-bold text-emerald-800">${r.item}</th><td class="p-4 font-extrabold text-teal-700 whitespace-nowrap">${r.price} ريال</td><td class="p-4 text-xs text-muted-500 hidden sm:table-cell">${r.note || ''}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      ${pt.note ? `<p class="text-xs text-muted-500 mt-4">${pt.note}</p>` : ''}
+    </div>
+  </section>`;
+}
+
+/**
+ * دمج المحتوى المعمّق من scripts/service-content/<slug>.js (إن وجد) فوق البيانات الأساسية
+ */
+function applyContentOverrides(base) {
+  const overridePath = path.join(__dirname, 'service-content', `${base.slug}.js`);
+  if (!fs.existsSync(overridePath)) return base;
+  return { ...base, ...require(overridePath) };
+}
+
+function buildSingleServicePage(baseData) {
+  const data = applyContentOverrides(baseData);
   const serviceInfo = servicesList.find(s => s.slug === data.slug);
   const serviceLabel = serviceInfo ? serviceInfo.name : data.targetKeyword;
   const waCustomText = `السلام عليكم، أريد عرض سعر لخدمة ${serviceLabel} في جدة`;
@@ -2185,12 +2276,13 @@ function buildSingleServicePage(data) {
     slug: data.isDraft ? `drafts/${data.slug}` : data.slug,
     title: data.h1,
     targetKeyword: data.targetKeyword,
-    description: data.metaDesc
+    description: data.metaDesc,
+    image: data.heroImg
   });
 
   const breadcrumbsEntity = getBreadcrumbsEntity([
     { name: 'الرئيسية', path: '/' },
-    { name: 'الخدمات', path: '/#services-overview' },
+    { name: 'الخدمات', path: '/services/' },
     { name: data.targetKeyword, path: canonicalPath }
   ]);
 
@@ -2306,7 +2398,7 @@ function buildSingleServicePage(data) {
       <nav aria-label="مسار التنقل" class="text-xs text-muted-500 flex items-center gap-2">
         <a href="/" class="hover:text-teal-700 transition">الرئيسية</a>
         <span>/</span>
-        <a href="/#services-overview" class="hover:text-teal-700 transition">الخدمات</a>
+        <a href="/services/" class="hover:text-teal-700 transition">الخدمات</a>
         <span>/</span>
         <span class="text-emerald-800 font-bold" aria-current="page">${data.targetKeyword}</span>
       </nav>
@@ -2346,7 +2438,7 @@ function buildSingleServicePage(data) {
           <div class="pt-4 flex flex-wrap items-center gap-6 text-xs text-muted-500">
             <div class="flex items-center gap-1.5">
               <span class="text-teal-700 font-bold">✓</span>
-              <span>تبدأ الأسعار من 150 ريال</span>
+              <span>تبدأ الأسعار من ${SITE_CONFIG.minPriceSAR} ريال</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="text-teal-700 font-bold">✓</span>
@@ -2381,7 +2473,10 @@ function buildSingleServicePage(data) {
         <a href="#service-scope" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">ماذا تشمل</a>
         <a href="#service-steps" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">خطوات التنفيذ</a>
         ${data.uniqueAngle ? '<a href="#service-angle" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">المزايا والاعتماد</a>' : ''}
-        <a href="#service-pricing" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">معايير الأسعار</a>
+        ${data.guideSections && data.guideSections.length ? '<a href="#service-guide" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">دليل الخدمة</a>' : ''}
+        ${data.comparison ? '<a href="#service-compare" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">مقارنة</a>' : ''}
+        ${data.priceTable && data.priceTable.rows.some(r => r.price) ? '<a href="#service-prices" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">قائمة الأسعار</a>' : ''}
+        <a href="#${data.pricingGuideId || 'service-pricing'}" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">معايير الأسعار</a>
         <a href="#service-areas" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">أحياء جدة</a>
         <a href="#service-tips" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">إرشادات التحضير</a>
         <a href="#service-faqs" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">الأسئلة الشائعة</a>
@@ -2490,11 +2585,15 @@ function buildSingleServicePage(data) {
   </section>
   ` : ''}
 
+  ${renderGuideSections(data.guideSections)}
+  ${renderComparison(data.comparison)}
+  ${renderPriceTable(data.priceTable)}
+
   <!-- Pricing Factors & Neighborhoods Section -->
   <section id="service-pricing" class="py-20 bg-ivory-100 border-b border-charcoal/5">
     <div class="container-custom">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 text-right">
-        
+      <div class="grid grid-cols-1 ${data.pricingGuideId ? 'max-w-4xl mx-auto' : 'lg:grid-cols-2'} gap-8 text-right">
+        ${data.pricingGuideId ? '' : `
         <!-- Pricing Factors -->
         <div class="bg-white p-8 rounded-3xl border border-charcoal/5 shadow-soft space-y-4">
           <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-700 bg-mint px-3 py-1 rounded-full">
@@ -2507,10 +2606,10 @@ function buildSingleServicePage(data) {
             ${data.pricingFactors}
           </p>
           <div class="pt-4 border-t border-charcoal/5 flex items-center justify-between text-xs text-muted-500">
-            <span>تبدأ أسعار التنظيف من 150 ريالاً</span>
+            <span>تبدأ أسعار التنظيف من ${SITE_CONFIG.minPriceSAR} ريالاً</span>
             <a href="/pricing/" class="font-bold text-teal-700 hover:underline">معايير الأسعار &larr;</a>
           </div>
-        </div>
+        </div>`}
 
         <!-- Neighborhoods -->
         <div class="bg-white p-8 rounded-3xl border border-charcoal/5 shadow-soft space-y-4">
@@ -2609,7 +2708,7 @@ function buildSingleServicePage(data) {
         <p class="text-muted-500 text-sm mt-1">اكتشف حلولاً متكاملة لتنظيف عقارك بالكامل في جدة.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 ${data.relatedLinks.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-6">
         ${data.relatedLinks.map(rel => {
           const s = servicesList.find(item => item.slug === rel.slug);
           if (!s) return '';

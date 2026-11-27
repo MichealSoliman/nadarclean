@@ -10,6 +10,7 @@
  */
 
 const { SITE_URL, FULL_BRAND, PHONE_INT, EMAIL, servicesList } = require('./template');
+const SITE_CONFIG = require('./site-config');
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -45,16 +46,43 @@ function getLocalBusinessEntity() {
     "name": "شركة نضار للتنظيف بجدة",
     "alternateName": ["نضار كلين", "NADAR CLEANING"],
     "url": SITE_URL,
-    "logo": `${SITE_URL}/assets/images/brand/logo.webp`,
-    "image": `${SITE_URL}/assets/images/brand/logo.webp`,
+    "logo": {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
+      "url": `${SITE_URL}/assets/images/brand/logo.webp`,
+      "width": 512,
+      "height": 512,
+      "caption": "شعار شركة نضار للتنظيف بجدة"
+    },
+    "image": [
+      `${SITE_URL}/assets/images/brand/logo.webp`,
+      `${SITE_URL}/assets/images/hero/about.webp`
+    ],
     "telephone": PHONE_INT,
     "email": EMAIL,
-    "priceRange": "$$",
+    "priceRange": `يبدأ من ${SITE_CONFIG.minPriceSAR} ريال`,
+    "currenciesAccepted": "SAR",
     "address": {
       "@type": "PostalAddress",
+      ...(SITE_CONFIG.streetAddress ? { "streetAddress": SITE_CONFIG.streetAddress } : {}),
       "addressLocality": "جدة",
-      "addressCountry": "SA",
-      "streetAddress": "جدة، المملكة العربية السعودية"
+      "addressRegion": "منطقة مكة المكرمة",
+      ...(SITE_CONFIG.postalCode ? { "postalCode": SITE_CONFIG.postalCode } : {}),
+      "addressCountry": "SA"
+    },
+    ...(SITE_CONFIG.geo && SITE_CONFIG.geo.latitude ? {
+      "geo": { "@type": "GeoCoordinates", "latitude": SITE_CONFIG.geo.latitude, "longitude": SITE_CONFIG.geo.longitude }
+    } : {}),
+    ...(SITE_CONFIG.googleBusinessUrl ? { "hasMap": SITE_CONFIG.googleBusinessUrl } : {}),
+    ...((SITE_CONFIG.socialProfiles.length || SITE_CONFIG.googleBusinessUrl) ? {
+      "sameAs": [SITE_CONFIG.googleBusinessUrl, ...SITE_CONFIG.socialProfiles].filter(Boolean)
+    } : {}),
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": PHONE_INT,
+      "contactType": "customer service",
+      "areaServed": "SA",
+      "availableLanguage": ["ar"]
     },
     "areaServed": [
       {
@@ -148,12 +176,25 @@ function getFAQEntity(faqs) {
 /**
  * Service entity for service pages
  */
-function getServiceEntity({ slug, title, targetKeyword, description }) {
+function getServiceEntity({ slug, title, targetKeyword, description, image }) {
+  const fullImg = image ? (image.startsWith('http') ? image : `${SITE_URL}${image}`) : null;
   return {
     "@type": "Service",
     "@id": `${SITE_URL}/${slug}/#service`,
     "name": title,
     "serviceType": targetKeyword,
+    ...(fullImg ? { "image": fullImg } : {}),
+    "offers": {
+      "@type": "Offer",
+      "url": `${SITE_URL}/${slug}/`,
+      "priceCurrency": "SAR",
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": SITE_CONFIG.minPriceSAR,
+        "priceCurrency": "SAR"
+      }
+    },
     "provider": {
       "@id": BUSINESS_ID
     },

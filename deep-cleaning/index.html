@@ -24,15 +24,16 @@
   <meta name="twitter:image" content="https://nadarclean.com/assets/images/services/deep-cleaning.webp">
 
   <!-- Icons & Webmanifest -->
-  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/images/brand/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/brand/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#123F3A">
 
   <!-- Fonts Preconnect & Optimization -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="/assets/images/services/deep-cleaning.webp">
 
@@ -55,16 +56,36 @@
         "NADAR CLEANING"
       ],
       "url": "https://nadarclean.com",
-      "logo": "https://nadarclean.com/assets/images/brand/logo.webp",
-      "image": "https://nadarclean.com/assets/images/brand/logo.webp",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://nadarclean.com/#logo",
+        "url": "https://nadarclean.com/assets/images/brand/logo.webp",
+        "width": 512,
+        "height": 512,
+        "caption": "شعار شركة نضار للتنظيف بجدة"
+      },
+      "image": [
+        "https://nadarclean.com/assets/images/brand/logo.webp",
+        "https://nadarclean.com/assets/images/hero/about.webp"
+      ],
       "telephone": "+966533553620",
       "email": "info@nadarclean.com",
-      "priceRange": "$$",
+      "priceRange": "يبدأ من 150 ريال",
+      "currenciesAccepted": "SAR",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "جدة",
-        "addressCountry": "SA",
-        "streetAddress": "جدة، المملكة العربية السعودية"
+        "addressRegion": "منطقة مكة المكرمة",
+        "addressCountry": "SA"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+966533553620",
+        "contactType": "customer service",
+        "areaServed": "SA",
+        "availableLanguage": [
+          "ar"
+        ]
       },
       "areaServed": [
         {
@@ -325,6 +346,18 @@
       "@id": "https://nadarclean.com/deep-cleaning/#service",
       "name": "شركة تنظيف عميق بجدة — تعقيم تفصيلي شامل يتجاوز التنظيف اليومي المعتاد ويصل لأدق الزوايا",
       "serviceType": "تنظيف عميق بجدة",
+      "image": "https://nadarclean.com/assets/images/services/deep-cleaning.webp",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://nadarclean.com/deep-cleaning/",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 150,
+          "priceCurrency": "SAR"
+        }
+      },
       "provider": {
         "@id": "https://nadarclean.com/#business"
       },
@@ -348,7 +381,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "الخدمات",
-          "item": "https://nadarclean.com/#services-overview"
+          "item": "https://nadarclean.com/services/"
         },
         {
           "@type": "ListItem",
@@ -440,7 +473,7 @@
         
         <!-- Logo -->
         <a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-teal-700 rounded-lg p-1" aria-label="نضار للتنظيف - الصفحة الرئيسية">
-          <img src="/assets/images/brand/logo.webp" alt="شعار شركة نضار للتنظيف بجدة" width="180" height="42" class="h-10 sm:h-11 w-auto transition-transform group-hover:scale-[1.02]">
+          <img src="/assets/images/brand/logo-sm.webp" alt="شعار شركة نضار للتنظيف بجدة" width="44" height="44" class="h-10 sm:h-11 w-auto transition-transform group-hover:scale-[1.02]">
         </a>
 
         <!-- Desktop Navigation -->
@@ -463,10 +496,16 @@
                   <div class="font-extrabold text-emerald-800 text-sm">خدمات نضار المتكاملة بجدة</div>
                   <span class="bg-mint text-teal-800 text-[11px] font-bold px-2 py-0.5 rounded-full border border-teal-700/10">18 خدمة متخصصة</span>
                 </div>
-                <a href="/pricing/" class="text-xs font-bold text-teal-700 hover:text-emerald-800 hover:underline flex items-center gap-1 transition">
-                  <span>معايير الأسعار</span>
-                  <span aria-hidden="true">&larr;</span>
-                </a>
+                <div class="flex items-center gap-4">
+                  <a href="/services/" class="text-xs font-bold text-teal-700 hover:text-emerald-800 hover:underline flex items-center gap-1 transition">
+                    <span>عرض كل الخدمات</span>
+                    <span aria-hidden="true">&larr;</span>
+                  </a>
+                  <a href="/pricing/" class="text-xs font-bold text-teal-700 hover:text-emerald-800 hover:underline flex items-center gap-1 transition">
+                    <span>معايير الأسعار</span>
+                    <span aria-hidden="true">&larr;</span>
+                  </a>
+                </div>
               </div>
               <div class="grid grid-cols-4 gap-3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem;">
                 
@@ -667,7 +706,7 @@
   <!-- Mobile Drawer Menu Panel -->
   <div id="mobile-menu" class="fixed top-0 right-0 bottom-0 w-5/6 max-w-sm bg-white z-50 translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col shadow-float">
     <div class="p-4 border-b border-charcoal/5 flex items-center justify-between">
-      <img src="/assets/images/brand/logo.webp" alt="نضار للتنظيف" width="140" height="32" class="h-8 w-auto">
+      <img src="/assets/images/brand/logo-sm.webp" alt="نضار للتنظيف" width="32" height="32" loading="lazy" class="h-8 w-auto">
       <button id="mobile-menu-close" type="button" aria-label="إغلاق القائمة" class="p-2 text-charcoal hover:bg-mint rounded-lg">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -687,6 +726,10 @@
           <svg class="chevron-icon w-4 h-4 transition-transform text-muted-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
         <div id="mobile-services-list" class="hidden pr-3 pl-1 py-2 space-y-2 border-r-2 border-teal-700/20 mr-3 mt-1">
+          <a href="/services/" class="flex items-center justify-between py-2 px-2.5 rounded-xl text-xs font-bold text-teal-700 bg-mint/60 hover:bg-mint transition ">
+            <span>عرض كل الخدمات</span>
+            <span aria-hidden="true">&larr;</span>
+          </a>
           
             <div class="bg-ivory-100/60 rounded-xl p-2.5 border border-charcoal/5 space-y-1">
               <div class="text-xs font-extrabold text-emerald-800 flex items-center gap-1.5 pb-1 border-b border-charcoal/5">
@@ -848,7 +891,7 @@
       <nav aria-label="مسار التنقل" class="text-xs text-muted-500 flex items-center gap-2">
         <a href="/" class="hover:text-teal-700 transition">الرئيسية</a>
         <span>/</span>
-        <a href="/#services-overview" class="hover:text-teal-700 transition">الخدمات</a>
+        <a href="/services/" class="hover:text-teal-700 transition">الخدمات</a>
         <span>/</span>
         <span class="text-emerald-800 font-bold" aria-current="page">تنظيف عميق بجدة</span>
       </nav>
@@ -923,6 +966,9 @@
         <a href="#service-scope" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">ماذا تشمل</a>
         <a href="#service-steps" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">خطوات التنفيذ</a>
         <a href="#service-angle" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">المزايا والاعتماد</a>
+        
+        
+        
         <a href="#service-pricing" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">معايير الأسعار</a>
         <a href="#service-areas" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">أحياء جدة</a>
         <a href="#service-tips" class="px-3 py-1.5 rounded-lg hover:bg-mint hover:text-emerald-800 transition">إرشادات التحضير</a>
@@ -1140,6 +1186,10 @@
   </section>
   
 
+  
+  
+  
+
   <!-- Pricing Factors & Neighborhoods Section -->
   <section id="service-pricing" class="py-20 bg-ivory-100 border-b border-charcoal/5">
     <div class="container-custom">
@@ -1299,7 +1349,7 @@
         <p class="text-muted-500 text-sm mt-1">اكتشف حلولاً متكاملة لتنظيف عقارك بالكامل في جدة.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
             <a href="/house-cleaning/" class="card-premium p-6 group block text-right hover:border-teal-700/30 transition flex flex-col justify-between">
               <div>
@@ -1386,7 +1436,7 @@
         
         <!-- Column 1: Brand & Identity -->
         <div class="lg:col-span-2 space-y-4">
-          <img src="/assets/images/brand/logo.webp" alt="شعار شركة نضار للتنظيف" width="180" height="42" class="h-10 w-auto">
+          <img src="/assets/images/brand/logo-sm.webp" alt="شعار شركة نضار للتنظيف" width="40" height="40" loading="lazy" class="h-10 w-auto">
           <p class="text-sm text-ivory-200/80 leading-relaxed max-w-sm">
             شركة «نضار للتنظيف بجدة — NADAR CLEANING». النقاء الذي يمكن رؤيته والشعور به. نقدم خدمات التنظيف المتخصصة للمنازل والفلل والمفروشات والمكاتب، معتمدين على الدقة والأمانة والاهتمام الفائق بأدق التفاصيل.
           </p>

@@ -47,8 +47,8 @@ const requiredFiles = [
   'assets/css/style.css',
   'assets/js/main.js',
   'assets/images/brand/logo.webp',
-  'assets/images/brand/logo.webp',
-  'assets/images/brand/favicon.svg'
+  'assets/images/brand/logo-sm.webp',
+  'assets/images/brand/apple-touch-icon.png'
 ];
 
 let errors = [];

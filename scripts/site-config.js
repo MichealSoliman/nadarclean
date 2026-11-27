@@ -35,6 +35,22 @@ const SITE_CONFIG = {
     }
   ],
 
+  // ===== بيانات السيو المحلي (Local SEO) =====
+  // ⚠️ املأ هذه الحقول ببيانات حقيقية فقط؛ أي حقل فارغ لا يظهر في Schema.
+  // رابط ملف النشاط على خرائط Google (Google Business Profile) — أهم عامل للظهور في الخريطة
+  googleBusinessUrl: '',
+  // إحداثيات مقر الشركة الفعلي (من خرائط Google: كليك يمين على الموقع)
+  geo: { latitude: null, longitude: null },
+  // العنوان الفعلي (الحي + الشارع) والرمز البريدي كما في السجل التجاري / العنوان الوطني
+  streetAddress: '',
+  postalCode: '',
+  // رقم السجل التجاري / الرقم الموحد (يظهر في الفوتر ويعزز الثقة E-E-A-T)
+  commercialRegistration: '',
+  // حسابات التواصل الاجتماعي الرسمية (انستجرام، سناب، تيك توك، X ...)
+  socialProfiles: [],
+  // أقل سعر معلن للخدمات (ريال سعودي) — يطابق عبارة "تبدأ الأسعار من" في الصفحات
+  minPriceSAR: 150,
+
   // صورة الهيرو الرئيسية للموقع
   heroImagePath: '/assets/images/hero/logo.webp',
   heroImageAlt: 'شعار شركة نضار للتنظيف بجدة — NADAR CLEANING',

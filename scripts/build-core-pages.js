@@ -258,6 +258,12 @@ function buildHomePage() {
           </div>
         `).join('')}
       </div>
+      <div class="text-center pt-10">
+        <a href="/services/" class="btn-secondary text-sm px-6 py-3 inline-flex items-center gap-2">
+          <span>دليل خدمات التنظيف بجدة كاملاً</span>
+          <span aria-hidden="true">&larr;</span>
+        </a>
+      </div>
     </div>
   </section>
 

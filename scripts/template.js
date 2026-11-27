@@ -200,7 +200,7 @@ const blogList = [
     category: 'نصائح منزلية',
     date: '2026-10-15',
     readTime: '6 دقائق قراءة',
-    image: '/assets/images/blog/home-cleaning-guide.jpg'
+    image: '/assets/images/blog/home-cleaning-guide.webp'
   },
   {
     slug: 'how-to-clean-sofas',
@@ -209,7 +209,7 @@ const blogList = [
     category: 'المفروشات والكنب',
     date: '2026-10-18',
     readTime: '5 دقائق قراءة',
-    image: '/assets/images/blog/sofa-cleaning.jpg'
+    image: '/assets/images/blog/sofa-cleaning.webp'
   },
   {
     slug: 'house-cleaning-prices-jeddah',
@@ -218,7 +218,7 @@ const blogList = [
     category: 'دليل الأسعار',
     date: '2026-10-20',
     readTime: '7 دقائق قراءة',
-    image: '/assets/images/blog/house-cleaning-prices.jpg'
+    image: '/assets/images/blog/house-cleaning-prices.webp'
   },
   {
     slug: 'tile-grout-cleaning',
@@ -227,7 +227,7 @@ const blogList = [
     category: 'الأرضيات والأسطح',
     date: '2026-10-22',
     readTime: '5 دقائق قراءة',
-    image: '/assets/images/blog/tile-grout-cleaning.jpg'
+    image: '/assets/images/blog/tile-grout-cleaning.webp'
   },
   {
     slug: 'post-construction-cleaning-jeddah',
@@ -236,7 +236,7 @@ const blogList = [
     category: 'ما بعد التشطيب',
     date: '2026-10-25',
     readTime: '6 دقائق قراءة',
-    image: '/assets/images/blog/post-construction-cleaning.jpg'
+    image: '/assets/images/blog/post-construction-cleaning.webp'
   }
 ];
 
@@ -350,7 +350,7 @@ function renderHeader(currentPath) {
         
         <!-- Logo -->
         <a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-teal-700 rounded-lg p-1" aria-label="نضار للتنظيف - الصفحة الرئيسية">
-          <img src="/assets/images/brand/logo.webp" alt="شعار شركة نضار للتنظيف بجدة" width="180" height="42" class="h-10 sm:h-11 w-auto transition-transform group-hover:scale-[1.02]">
+          <img src="/assets/images/brand/logo-sm.webp" alt="شعار شركة نضار للتنظيف بجدة" width="44" height="44" class="h-10 sm:h-11 w-auto transition-transform group-hover:scale-[1.02]">
         </a>
 
         <!-- Desktop Navigation -->
@@ -373,10 +373,16 @@ function renderHeader(currentPath) {
                   <div class="font-extrabold text-emerald-800 text-sm">خدمات نضار المتكاملة بجدة</div>
                   <span class="bg-mint text-teal-800 text-[11px] font-bold px-2 py-0.5 rounded-full border border-teal-700/10">18 خدمة متخصصة</span>
                 </div>
-                <a href="/pricing/" class="text-xs font-bold text-teal-700 hover:text-emerald-800 hover:underline flex items-center gap-1 transition">
-                  <span>معايير الأسعار</span>
-                  <span aria-hidden="true">&larr;</span>
-                </a>
+                <div class="flex items-center gap-4">
+                  <a href="/services/" class="text-xs font-bold text-teal-700 hover:text-emerald-800 hover:underline flex items-center gap-1 transition">
+                    <span>عرض كل الخدمات</span>
+                    <span aria-hidden="true">&larr;</span>
+                  </a>
+                  <a href="/pricing/" class="text-xs font-bold text-teal-700 hover:text-emerald-800 hover:underline flex items-center gap-1 transition">
+                    <span>معايير الأسعار</span>
+                    <span aria-hidden="true">&larr;</span>
+                  </a>
+                </div>
               </div>
               <div class="grid grid-cols-4 gap-3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem;">
                 ${serviceMegaMenuCols}
@@ -427,7 +433,7 @@ function renderHeader(currentPath) {
   <!-- Mobile Drawer Menu Panel -->
   <div id="mobile-menu" class="fixed top-0 right-0 bottom-0 w-5/6 max-w-sm bg-white z-50 translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col shadow-float">
     <div class="p-4 border-b border-charcoal/5 flex items-center justify-between">
-      <img src="/assets/images/brand/logo.webp" alt="نضار للتنظيف" width="140" height="32" class="h-8 w-auto">
+      <img src="/assets/images/brand/logo-sm.webp" alt="نضار للتنظيف" width="32" height="32" loading="lazy" class="h-8 w-auto">
       <button id="mobile-menu-close" type="button" aria-label="إغلاق القائمة" class="p-2 text-charcoal hover:bg-mint rounded-lg">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -447,6 +453,10 @@ function renderHeader(currentPath) {
           <svg class="chevron-icon w-4 h-4 transition-transform text-muted-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
         <div id="mobile-services-list" class="hidden pr-3 pl-1 py-2 space-y-2 border-r-2 border-teal-700/20 mr-3 mt-1">
+          <a href="/services/" class="flex items-center justify-between py-2 px-2.5 rounded-xl text-xs font-bold text-teal-700 bg-mint/60 hover:bg-mint transition ${currentPath === '/services/' ? 'ring-1 ring-teal-700/30' : ''}">
+            <span>عرض كل الخدمات</span>
+            <span aria-hidden="true">&larr;</span>
+          </a>
           ${serviceCategories.map(cat => `
             <div class="bg-ivory-100/60 rounded-xl p-2.5 border border-charcoal/5 space-y-1">
               <div class="text-xs font-extrabold text-emerald-800 flex items-center gap-1.5 pb-1 border-b border-charcoal/5">
@@ -527,7 +537,7 @@ function renderFooter(customWhatsAppUrl) {
         
         <!-- Column 1: Brand & Identity -->
         <div class="lg:col-span-2 space-y-4">
-          <img src="/assets/images/brand/logo.webp" alt="شعار شركة نضار للتنظيف" width="180" height="42" class="h-10 w-auto">
+          <img src="/assets/images/brand/logo-sm.webp" alt="شعار شركة نضار للتنظيف" width="40" height="40" loading="lazy" class="h-10 w-auto">
           <p class="text-sm text-ivory-200/80 leading-relaxed max-w-sm">
             شركة «نضار للتنظيف بجدة — NADAR CLEANING». النقاء الذي يمكن رؤيته والشعور به. نقدم خدمات التنظيف المتخصصة للمنازل والفلل والمفروشات والمكاتب، معتمدين على الدقة والأمانة والاهتمام الفائق بأدق التفاصيل.
           </p>
@@ -697,15 +707,16 @@ function wrapPage({ title, description, canonicalPath, schemaJson, content, hero
   <meta name="twitter:image" content="${metaHeroImage}">
 
   <!-- Icons & Webmanifest -->
-  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/images/brand/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/brand/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#123F3A">
 
   <!-- Fonts Preconnect & Optimization -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   ${heroPreload ? `<link rel="preload" as="image" href="${heroPreload}">` : ''}
 
@@ -746,6 +757,7 @@ module.exports = {
   HERO_IMAGE_PATH,
   HERO_IMAGE_ALT,
   servicesList,
+  serviceCategories,
   blogList,
   renderHeader,
   renderFooter,
