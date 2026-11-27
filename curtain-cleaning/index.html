@@ -30,10 +30,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#123F3A">
 
-  <!-- Fonts Preconnect & Optimization -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Self-hosted fonts: preload the main Arabic face to avoid text flashes -->
+  <link rel="preload" href="/assets/fonts/cairo-400-900-arabic.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="preload" as="image" href="/assets/images/services/steam-cleaning.webp">
 

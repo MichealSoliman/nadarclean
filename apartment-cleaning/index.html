@@ -30,10 +30,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#123F3A">
 
-  <!-- Fonts Preconnect & Optimization -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Self-hosted fonts: preload the main Arabic face to avoid text flashes -->
+  <link rel="preload" href="/assets/fonts/cairo-400-900-arabic.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="preload" as="image" href="/assets/images/services/apartment-cleaning.webp">
 
@@ -1453,13 +1451,13 @@
             <span>📖 دليل إرشادي مكمل من خبرائنا</span>
           </div>
           <h3 class="text-lg sm:text-xl font-bold text-emerald-800">
-            الدليل الشامل لتنظيف المنازل في بيئة جدة الساحلية
+            قائمة تنظيف الشقة قبل السكن: 30 نقطة
           </h3>
           <p class="text-xs sm:text-sm text-muted-500 leading-relaxed max-w-xl">
-            نصائح ذكية لتنظيف الشقق السكنية وتنظيم المساحات الداخلية والحفاظ على بيئة منزلية صحية ومنعشة.
+            قائمة كاملة مرتبة حسب الغرف لتنظيف الشقة قبل دخول العفش.
           </p>
         </div>
-        <a href="/blog/home-cleaning-guide-jeddah/" class="btn-secondary whitespace-nowrap text-sm px-5 py-3 flex-shrink-0 flex items-center gap-2 hover:bg-teal-700 hover:text-white transition">
+        <a href="/blog/apartment-move-in-cleaning-checklist/" class="btn-secondary whitespace-nowrap text-sm px-5 py-3 flex-shrink-0 flex items-center gap-2 hover:bg-teal-700 hover:text-white transition">
           <span>قراءة المقال كاملاً</span>
           <span aria-hidden="true">&larr;</span>
         </a>

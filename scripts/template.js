@@ -240,6 +240,18 @@ const blogList = [
   }
 ];
 
+// مقالات المدونة الجديدة من scripts/blog-content/<slug>.js — تُضاف تلقائياً وتُرتب من الأحدث للأقدم
+(function loadBlogContent() {
+  const dir = path.join(__dirname, 'blog-content');
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) {
+    const a = require(path.join(dir, file));
+    if (blogList.some(p => p.slug === a.slug)) continue;
+    blogList.push({ slug: a.slug, title: a.title, desc: a.metaDesc, category: a.category, date: a.datePublished, readTime: a.readTime, image: a.image });
+  }
+  blogList.sort((a, b) => b.date.localeCompare(a.date));
+})();
+
 function getServiceIconSvg(iconName) {
   switch (iconName) {
     case 'home':
@@ -716,10 +728,8 @@ function wrapPage({ title, description, canonicalPath, schemaJson, content, hero
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#123F3A">
 
-  <!-- Fonts Preconnect & Optimization -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Self-hosted fonts: preload the main Arabic face to avoid text flashes -->
+  <link rel="preload" href="/assets/fonts/cairo-400-900-arabic.woff2" as="font" type="font/woff2" crossorigin>
 
   ${heroPreload ? `<link rel="preload" as="image" href="${heroPreload}">` : ''}
 

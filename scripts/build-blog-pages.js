@@ -1,7 +1,53 @@
 const fs = require('fs');
 const path = require('path');
 const { wrapPage, blogList, servicesList, SITE_URL, FULL_BRAND } = require('./template');
-const { BUSINESS_ID, buildPageGraph, getArticleEntity, getBreadcrumbsEntity } = require('./schema-generator');
+const { BUSINESS_ID, buildPageGraph, getArticleEntity, getBreadcrumbsEntity, getFAQEntity } = require('./schema-generator');
+const { getServiceIconSvg } = require('./template');
+
+/**
+ * تحويل المقالات المهيكلة (sections) إلى HTML بنفس تنسيق المقالات الحالية
+ * section: { h2, paras: [], bullets: [], ordered: bool, table: { headers, rows }, after }
+ */
+function renderSections(sections) {
+  return sections.map(sec => `
+      <h2 class="text-2xl font-bold text-emerald-800 mt-10 mb-4">${sec.h2}</h2>
+      ${(sec.paras || []).map(p => `<p>${p}</p>`).join('\n      ')}
+      ${sec.bullets && sec.bullets.length ? `<${sec.ordered ? 'ol' : 'ul'} class="${sec.ordered ? 'list-decimal' : 'list-disc'} pr-6 space-y-2 marker:text-teal-700 marker:font-bold">
+        ${sec.bullets.map(b => `<li>${b}</li>`).join('\n        ')}
+      </${sec.ordered ? 'ol' : 'ul'}>` : ''}
+      ${sec.table ? `<div class="overflow-x-auto rounded-2xl border border-charcoal/10"><table class="w-full text-sm text-right">
+        <thead class="bg-mint text-emerald-800"><tr>${sec.table.headers.map(h => `<th scope="col" class="p-3 font-bold">${h}</th>`).join('')}</tr></thead>
+        <tbody>${sec.table.rows.map((r, i) => `<tr class="${i % 2 ? 'bg-ivory-100/60' : 'bg-white'} border-t border-charcoal/5">${r.map((c, ci) => ci === 0 ? `<th scope="row" class="p-3 font-bold text-emerald-800 align-top">${c}</th>` : `<td class="p-3 text-muted-500 align-top">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>` : ''}
+      ${sec.after ? `<p>${sec.after}</p>` : ''}`).join('\n');
+}
+
+/** إضافة id لكل H2 وبناء فهرس المحتويات */
+function addHeadingIds(html) {
+  const toc = [];
+  let n = 0;
+  const out = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, inner) => {
+    n += 1;
+    const id = `section-${n}`;
+    toc.push({ id, text: inner.replace(/<[^>]+>/g, '').trim() });
+    return `<h2 id="${id}"${attrs} style="scroll-margin-top: 6rem">${inner}</h2>`;
+  });
+  return { html: out, toc };
+}
+
+// تحميل المقالات الجديدة من scripts/blog-content
+function loadBlogContent() {
+  const dir = path.join(__dirname, 'blog-content');
+  if (!fs.existsSync(dir)) return {};
+  const out = {};
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) {
+    const a = require(path.join(dir, file));
+    out[a.slug] = { ...a, contentHtml: a.contentHtml || `
+      <p class="lead text-lg text-emerald-800 font-medium leading-relaxed">${a.lead}</p>
+      ${renderSections(a.sections || [])}` };
+  }
+  return out;
+}
 
 function ensureDir(filePath) {
   const dir = path.dirname(filePath);
@@ -458,8 +504,11 @@ function buildSingleBlogArticle(data) {
     description: data.metaDesc,
     image: data.image,
     datePublished: data.datePublished,
-    dateModified: data.datePublished
+    dateModified: data.dateModified || data.datePublished
   });
+  const { html: bodyHtml, toc } = addHeadingIds(data.contentHtml);
+  const faqEntity = data.faqs && data.faqs.length ? getFAQEntity(data.faqs) : null;
+  const relatedServices = (data.services || []).map(slug => servicesList.find(sv => sv.slug === slug)).filter(Boolean);
 
   const breadcrumbsEntity = getBreadcrumbsEntity([
     { name: 'الرئيسية', path: '/' },
@@ -469,7 +518,8 @@ function buildSingleBlogArticle(data) {
 
   const schemaJson = buildPageGraph([
     articleEntity,
-    breadcrumbsEntity
+    breadcrumbsEntity,
+    faqEntity
   ]);
 
   const content = `
@@ -492,7 +542,7 @@ function buildSingleBlogArticle(data) {
       <div class="flex items-center gap-3 text-xs text-muted-500">
         <span class="bg-mint text-teal-700 font-bold px-3 py-1 rounded-full border border-teal-700/20">${data.category}</span>
         <span>•</span>
-        <span>${data.datePublished}</span>
+        <time datetime="${data.datePublished}">${data.datePublished}</time>
         <span>•</span>
         <span>${data.readTime}</span>
       </div>
@@ -517,9 +567,42 @@ function buildSingleBlogArticle(data) {
   <!-- Article Body Content -->
   <article class="py-16 bg-white">
     <div class="container-custom max-w-3xl text-right">
+      ${toc.length >= 3 ? `
+      <nav aria-label="محتويات المقال" class="mb-10 p-6 rounded-2xl bg-ivory-100 border border-charcoal/10">
+        <div class="font-extrabold text-emerald-800 text-base mb-3">محتويات المقال</div>
+        <ol class="list-decimal pr-5 space-y-1.5 text-sm marker:text-teal-700 marker:font-bold">
+          ${toc.map(t => `<li><a href="#${t.id}" class="text-charcoal hover:text-teal-700 transition">${t.text}</a></li>`).join('')}
+        </ol>
+      </nav>` : ''}
+
       <div class="prose prose-lg max-w-none text-charcoal space-y-6 leading-relaxed">
-        ${data.contentHtml}
+        ${bodyHtml}
       </div>
+
+      ${data.faqs && data.faqs.length ? `
+      <section class="mt-12" aria-labelledby="article-faqs">
+        <h2 id="article-faqs" class="text-2xl font-bold text-emerald-800 mb-5">أسئلة شائعة</h2>
+        <div class="space-y-3">
+          ${data.faqs.map(f => `
+          <details class="bg-ivory-100 rounded-2xl border border-charcoal/5 p-5 group">
+            <summary class="font-bold text-emerald-800 cursor-pointer list-none flex items-center justify-between"><span>${f.q}</span><span class="text-teal-700 group-open:rotate-180 transition-transform">&darr;</span></summary>
+            <div class="mt-3 pt-3 border-t border-charcoal/5 text-sm text-muted-500 leading-relaxed">${f.a}</div>
+          </details>`).join('')}
+        </div>
+      </section>` : ''}
+
+      ${relatedServices.length ? `
+      <aside class="mt-12 p-6 rounded-2xl bg-mint/40 border border-teal-700/15">
+        <div class="font-extrabold text-emerald-800 text-lg mb-1">تحتاج من يقوم بالمهمة عنك؟</div>
+        <p class="text-sm text-muted-500 mb-4">فريق نضار يقدم هذه الخدمات في كل أحياء جدة، والأسعار تبدأ من 150 ريال وتتحدد بعد المعاينة.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${relatedServices.map(sv => `
+          <a href="/${sv.slug}/" class="flex items-center gap-3 p-4 rounded-xl bg-white border border-charcoal/5 hover:border-teal-700/30 transition group">
+            <span class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center flex-shrink-0 group-hover:bg-teal-700 group-hover:text-white transition">${getServiceIconSvg(sv.icon)}</span>
+            <span class="font-bold text-emerald-800 text-sm group-hover:text-teal-700 transition">${sv.title}</span>
+          </a>`).join('')}
+        </div>
+      </aside>` : ''}
 
       <!-- Author / Bio Box -->
       <div class="mt-12 p-6 rounded-2xl bg-ivory-100 border border-charcoal/10 flex items-center gap-4 text-right">
@@ -585,8 +668,10 @@ function buildSingleBlogArticle(data) {
   writeHtml(`blog/${data.slug}/index.html`, html);
 }
 
+Object.assign(articlesData, loadBlogContent());
+
 function run() {
-  console.log('Building Blog Index and 5 Pillar Articles...');
+  console.log(`Building Blog Index and ${Object.keys(articlesData).length} articles...`);
   buildBlogIndexPage();
   for (const slug of Object.keys(articlesData)) {
     buildSingleBlogArticle(articlesData[slug]);

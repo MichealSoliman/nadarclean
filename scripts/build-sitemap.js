@@ -51,7 +51,13 @@ const contentPages = [
   { path: 'blog/how-to-clean-sofas/index.html', loc: `${SITE_URL}/blog/how-to-clean-sofas/`, priority: '0.7', changefreq: 'monthly' },
   { path: 'blog/house-cleaning-prices-jeddah/index.html', loc: `${SITE_URL}/blog/house-cleaning-prices-jeddah/`, priority: '0.7', changefreq: 'monthly' },
   { path: 'blog/tile-grout-cleaning/index.html', loc: `${SITE_URL}/blog/tile-grout-cleaning/`, priority: '0.7', changefreq: 'monthly' },
-  { path: 'blog/post-construction-cleaning-jeddah/index.html', loc: `${SITE_URL}/blog/post-construction-cleaning-jeddah/`, priority: '0.7', changefreq: 'monthly' }
+  { path: 'blog/post-construction-cleaning-jeddah/index.html', loc: `${SITE_URL}/blog/post-construction-cleaning-jeddah/`, priority: '0.7', changefreq: 'monthly' },
+  ...(fs.existsSync(path.join(__dirname, 'blog-content'))
+    ? fs.readdirSync(path.join(__dirname, 'blog-content')).filter(f => f.endsWith('.js')).map(f => {
+        const slug = require(path.join(__dirname, 'blog-content', f)).slug;
+        return { path: `blog/${slug}/index.html`, loc: `${SITE_URL}/blog/${slug}/`, priority: '0.7', changefreq: 'monthly' };
+      })
+    : [])
 ];
 
 const crypto = require('crypto');

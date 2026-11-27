@@ -2389,7 +2389,19 @@ function buildSingleServicePage(baseData) {
     }
   };
 
-  const currentBlogGuide = serviceBlogGuides[data.slug];
+  // مقالات أدق لبعض الخدمات (تتقدم على الخريطة العامة أعلاه)
+  const specificBlogGuides = {
+    'ac-cleaning': { slug: 'when-to-clean-ac-jeddah', title: 'متى يحتاج المكيف إلى غسيل؟ 7 علامات وطريقة تنظيف الفلتر', desc: 'تعرف على علامات اتساخ المكيف من الداخل، وطريقة تنظيف الفلتر بنفسك، والجدول المناسب لمناخ جدة.' },
+    'sofa-cleaning': { slug: 'remove-coffee-tea-stains', title: 'طريقة إزالة بقع القهوة والشاي من الكنب والسجاد', desc: 'ماذا تفعل في أول دقيقة بعد الانسكاب، وخلطة منزلية آمنة، وأخطاء تثبّت البقعة.' },
+    'carpet-cleaning': { slug: 'remove-coffee-tea-stains', title: 'طريقة إزالة بقع القهوة والشاي من الكنب والسجاد', desc: 'خطوات إزالة البقع من السجاد والموكيت حسب نوع الخامة دون إتلاف الألياف.' },
+    'majlis-cleaning': { slug: 'house-cleaning-before-ramadan', title: 'جدول تنظيف البيت قبل رمضان: خطة أسبوعين', desc: 'خطة عملية لتجهيز المجالس والمطبخ والبيت كله قبل رمضان دون ضغط الأيام الأخيرة.' },
+    'kitchen-cleaning': { slug: 'house-cleaning-before-ramadan', title: 'جدول تنظيف البيت قبل رمضان: خطة أسبوعين', desc: 'كيف تجهز المطبخ والمخزن والثلاجة قبل رمضان خطوة بخطوة.' },
+    'bathroom-cleaning': { slug: 'remove-limescale-bathroom', title: 'طريقة إزالة التكلسات من زجاج الشاور والخلاطات', desc: 'إزالة التكلسات بمواد من البيت بأمان، ومتى تتجنب الأحماض، وكيف تمنع عودتها.' },
+    'apartment-cleaning': { slug: 'apartment-move-in-cleaning-checklist', title: 'قائمة تنظيف الشقة قبل السكن: 30 نقطة', desc: 'قائمة كاملة مرتبة حسب الغرف لتنظيف الشقة قبل دخول العفش.' },
+    'deep-cleaning': { slug: 'remove-humidity-smell-home', title: 'رائحة الرطوبة والكتمة في البيت: الأسباب والحلول', desc: 'من أين تأتي رائحة الكتمة في بيوت جدة وكيف تتخلص منها من المصدر.' },
+    'steam-cleaning': { slug: 'remove-humidity-smell-home', title: 'رائحة الرطوبة والكتمة في البيت: الأسباب والحلول', desc: 'كيف تتخلص من روائح الرطوبة في المراتب والكنب والسجاد والدواليب.' }
+  };
+  const currentBlogGuide = specificBlogGuides[data.slug] || serviceBlogGuides[data.slug];
 
   const content = `
   <!-- Breadcrumbs -->
