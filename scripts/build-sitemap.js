@@ -21,6 +21,10 @@ const contentPages = [
   // Services hub
   { path: 'services/index.html', loc: `${SITE_URL}/services/`, priority: '0.9', changefreq: 'weekly' },
 
+  // Areas (Local SEO)
+  { path: 'areas/index.html', loc: `${SITE_URL}/areas/`, priority: '0.8', changefreq: 'monthly' },
+  ...require('./area-content').map(a => ({ path: `areas/${a.slug}/index.html`, loc: `${SITE_URL}/areas/${a.slug}/`, priority: '0.8', changefreq: 'monthly' })),
+
   // 18 Published Service pages
   { path: 'house-cleaning/index.html', loc: `${SITE_URL}/house-cleaning/`, priority: '0.9', changefreq: 'weekly' },
   { path: 'villa-cleaning/index.html', loc: `${SITE_URL}/villa-cleaning/`, priority: '0.9', changefreq: 'weekly' },

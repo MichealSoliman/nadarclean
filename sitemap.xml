@@ -91,6 +91,56 @@
     </image:image>
   </url>
   <url>
+    <loc>https://nadarclean.com/areas/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://nadarclean.com/assets/images/services/villa-cleaning.webp</image:loc>
+      <image:title>مناطق خدمة نضار للتنظيف في جدة — شمال ووسط وشرق وجنوب جدة</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nadarclean.com/areas/north-jeddah/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://nadarclean.com/assets/images/services/villa-cleaning.webp</image:loc>
+      <image:title>شركة تنظيف شمال جدة — نضار | تنظيف فلل ومنازل أبحر والشاطئ والمحمدية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nadarclean.com/areas/central-jeddah/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://nadarclean.com/assets/images/services/apartment-cleaning.webp</image:loc>
+      <image:title>شركة تنظيف وسط جدة — نضار | تنظيف شقق ومكاتب وعماير الحمراء والعزيزية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nadarclean.com/areas/east-jeddah/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://nadarclean.com/assets/images/services/post-construction-cleaning.webp</image:loc>
+      <image:title>شركة تنظيف شرق جدة — نضار | تنظيف شقق ومنازل الصفا والمروة والسامر</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nadarclean.com/areas/south-jeddah/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://nadarclean.com/assets/images/services/majlis-cleaning.webp</image:loc>
+      <image:title>شركة تنظيف جنوب جدة — نضار | تنظيف منازل وغسيل مجالس وكنب وسجاد</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://nadarclean.com/house-cleaning/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>

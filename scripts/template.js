@@ -560,6 +560,9 @@ function renderFooter(customWhatsAppUrl) {
             <li><a href="/faq/" class="hover:text-teal-400 transition">الأسئلة الشائعة</a></li>
             <li><a href="/blog/" class="hover:text-teal-400 transition">المدونة والمقالات</a></li>
             <li><a href="/contact/" class="hover:text-teal-400 transition">اتصل بنا والحجز</a></li>
+            <li><a href="/services/" class="hover:text-teal-400 transition">دليل خدمات التنظيف</a></li>
+            <li><a href="/areas/" class="hover:text-teal-400 transition">مناطق الخدمة في جدة</a></li>
+            ${require('./area-content').map(a => `<li><a href="/areas/${a.slug}/" class="hover:text-teal-400 transition">${a.keyword}</a></li>`).join('')}
           </ul>
         </div>
 

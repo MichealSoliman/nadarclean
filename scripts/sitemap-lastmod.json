@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "hash": "2a980f068b4404a67001f6d616eae93786fb24b7",
+    "hash": "00f4055ed964ed21bd7c113a5712f1ffc7405293",
     "lastmod": "2026-11-27"
   },
   "about/index.html": {
@@ -32,75 +32,75 @@
     "lastmod": "2026-11-22"
   },
   "house-cleaning/index.html": {
-    "hash": "7a2552f5066318189e938132d69a456c0752d840",
+    "hash": "895aba98c2e2437a5351b29af3a88356d477e57b",
     "lastmod": "2026-11-27"
   },
   "villa-cleaning/index.html": {
-    "hash": "7be4387273629db20dff909c7b988f59ef248e4b",
+    "hash": "85a6580efe8dbade363f5e32dc4a16b870f103ac",
     "lastmod": "2026-11-27"
   },
   "apartment-cleaning/index.html": {
-    "hash": "ca543edf9214efbb7eac90fb7f39ab3f7038d861",
+    "hash": "7346c23298d798d1a3fcbdcaac187ad7376c0f54",
     "lastmod": "2026-11-27"
   },
   "office-cleaning/index.html": {
-    "hash": "77f05ebdf5989c65e9397a2675659faaf03d0d5e",
+    "hash": "6be4462d962786afe4e3e03ebaca7b22173dcc8f",
     "lastmod": "2026-11-27"
   },
   "steam-cleaning/index.html": {
-    "hash": "d096df4c93b9b7c2994167c9839a0cac09c58882",
+    "hash": "4ff2253a9e3feeec747fca5599b7655e2de6d678",
     "lastmod": "2026-11-27"
   },
   "sofa-cleaning/index.html": {
-    "hash": "3579cc20c85d410985db7e3c30340c1785926a60",
+    "hash": "4a2c4172ab67dbfcdcb6a1ad562e5e54919e4c86",
     "lastmod": "2026-11-27"
   },
   "carpet-cleaning/index.html": {
-    "hash": "6f61a3a48f6edbd29f2d0b13a8e7280053e20288",
+    "hash": "fe8149a9527dfd92c1c8ca8ba95c714c3c078af9",
     "lastmod": "2026-11-27"
   },
   "majlis-cleaning/index.html": {
-    "hash": "3439c2036dc33c508ec20696ff4dafd230c73dc3",
+    "hash": "b933a0f5bec949d74e2d6926c62592798e190d03",
     "lastmod": "2026-11-27"
   },
   "kitchen-cleaning/index.html": {
-    "hash": "90044a0c70646fcb3b4f6951fb20336cf43b2e01",
+    "hash": "207b9a4e63f6f26a57c5231925f2a189b2b30c87",
     "lastmod": "2026-11-27"
   },
   "bathroom-cleaning/index.html": {
-    "hash": "fefa88908ac0bed4f7d91980b1429c865755a622",
+    "hash": "e0b8cefa7b1785d0492f764eba286b57aa103beb",
     "lastmod": "2026-11-27"
   },
   "post-construction-cleaning/index.html": {
-    "hash": "b3986f2edccf8d854061d60fc57e6e1659f89a45",
+    "hash": "276cecdf1d25297f06cc3012da4c72a7c36c3520",
     "lastmod": "2026-11-27"
   },
   "deep-cleaning/index.html": {
-    "hash": "0f6cb84506a22b2c5d4eb44528a19695b1631faf",
+    "hash": "9b36081dce9bbeff2d95419e97d9c15425e3e626",
     "lastmod": "2026-11-27"
   },
   "hospital-cleaning/index.html": {
-    "hash": "2387e0bf9d3aec5eaea1b360806da925cda7f937",
+    "hash": "9eca4d613a2b102d49a1d3f67d043b5dec9b7cac",
     "lastmod": "2026-11-27"
   },
   "building-cleaning/index.html": {
-    "hash": "c93b3e076cea8d024de941d44a954d0199c53f37",
+    "hash": "7506935a5946d05bef5325723400834ee18deb13",
     "lastmod": "2026-11-27"
   },
   "ac-cleaning/index.html": {
-    "hash": "3ea3552acc7d939fde8bfe64cc3effa033cc5eee",
+    "hash": "54b7c688984721f790fb8c8547e474c07186191a",
     "lastmod": "2026-11-27"
   },
   "marble-polishing/index.html": {
-    "hash": "5a7488904cb007478623c0b83152390c9afba167",
+    "hash": "79095385661de73c1b7406a0d95d161fb815bd81",
     "lastmod": "2026-11-27"
   },
   "glass-facade-cleaning/index.html": {
-    "hash": "51c647726113fe231082c741037c49b7c80212da",
+    "hash": "9a1a165a5d55128485a46b0641c60c6781424374",
     "lastmod": "2026-11-27"
   },
   "curtain-cleaning/index.html": {
-    "hash": "5229aecc741b606e1ee0a1240d960b75051a5377",
+    "hash": "cdebf287a28b5123405e88b5358f9f8dd579cbfa",
     "lastmod": "2026-11-27"
   },
   "blog/index.html": {
@@ -129,6 +129,26 @@
   },
   "services/index.html": {
     "hash": "47c4e59ef70c2de1e82f0a15cd7a56e5c32b2213",
+    "lastmod": "2026-11-27"
+  },
+  "areas/index.html": {
+    "hash": "f8dbb3c9be8dcf0e31745294c305a974aace3ae1",
+    "lastmod": "2026-11-27"
+  },
+  "areas/north-jeddah/index.html": {
+    "hash": "c2e7903f3cd13faf0cce3938ea03190ef3835cd2",
+    "lastmod": "2026-11-27"
+  },
+  "areas/central-jeddah/index.html": {
+    "hash": "8cd65d8d53fe537ce2b461d43edff74df7b864bd",
+    "lastmod": "2026-11-27"
+  },
+  "areas/east-jeddah/index.html": {
+    "hash": "f2e3c34830c14bc1f87fb39196738244e2ddd9a4",
+    "lastmod": "2026-11-27"
+  },
+  "areas/south-jeddah/index.html": {
+    "hash": "c7fa80665b641e55e28f5df3b3468acc9c67fe6b",
     "lastmod": "2026-11-27"
   }
 }

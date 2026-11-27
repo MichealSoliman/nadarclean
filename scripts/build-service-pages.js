@@ -2622,6 +2622,9 @@ function buildSingleServicePage(baseData) {
           <p class="text-sm text-muted-500 leading-relaxed text-justify">
             ${data.neighborhoodsParagraph || defaultNeighborhoodsText}
           </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${require('./area-content').map(a => `<a href="/areas/${a.slug}/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-mint text-emerald-800 hover:bg-teal-700 hover:text-white transition">${a.name}</a>`).join('')}
+          </div>
           <div class="pt-4 border-t border-charcoal/5 flex items-center justify-between text-xs text-muted-500">
             <span>استجابة وحجز مباشر</span>
             <a href="${serviceWhatsAppUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 hover:underline">تأكيد الموعد عبر واتساب &larr;</a>
