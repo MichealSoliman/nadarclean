@@ -2258,8 +2258,41 @@ function renderPriceTable(pt) {
  */
 function applyContentOverrides(base) {
   const overridePath = path.join(__dirname, 'service-content', `${base.slug}.js`);
-  if (!fs.existsSync(overridePath)) return base;
-  return { ...base, ...require(overridePath) };
+  let data = fs.existsSync(overridePath) ? { ...base, ...require(overridePath) } : { ...base };
+  // تعزيزات مبنية على طلبات البحث الفعلية (Search Console)
+  const boost = require('./service-seo-boost')[base.slug];
+  if (boost) {
+    const { sections, faqs, ...meta } = boost;
+    data = { ...data, ...meta };
+    if (sections) data.guideSections = [...(data.guideSections || []), ...sections];
+    if (faqs) data.faqs = [...(data.faqs || []), ...faqs];
+  }
+  return data;
+}
+
+/** قسم "الخدمة في مناطق جدة": روابط داخلية من كل خدمة إلى صفحات المناطق */
+function renderRegions(data, serviceName) {
+  if (data.isDraft) return '';
+  const areas = require('./area-content');
+  return `
+  <!-- Service by Jeddah region -->
+  <section id="service-regions" class="py-20 bg-white border-b border-charcoal/5">
+    <div class="container-custom text-right">
+      <div class="max-w-3xl mb-10 space-y-2">
+        <span class="badge-tag">مناطق الخدمة</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-800">${serviceName} في كل مناطق جدة</h2>
+        <p class="text-muted-500 text-sm">نقدم الخدمة بنفس الجودة والأسعار في كل أحياء جدة. اختر منطقتك لتعرف الأحياء المشمولة وطبيعة كل منطقة.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        ${areas.map(a => `
+        <a href="/areas/${a.slug}/" class="card-premium p-5 block hover:border-teal-700/30 transition group">
+          <h3 class="font-bold text-emerald-800 text-base group-hover:text-teal-700 transition">${serviceName} في ${a.name}</h3>
+          <p class="text-xs text-muted-500 mt-2 leading-relaxed">${a.neighborhoods.slice(0, 5).map(n => n.name).join('، ')} وما حولها.</p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-teal-700 pt-3">أحياء ${a.name} <span aria-hidden="true">&larr;</span></span>
+        </a>`).join('')}
+      </div>
+    </div>
+  </section>`;
 }
 
 function buildSingleServicePage(baseData) {
@@ -2600,6 +2633,7 @@ function buildSingleServicePage(baseData) {
   ${renderGuideSections(data.guideSections)}
   ${renderComparison(data.comparison)}
   ${renderPriceTable(data.priceTable)}
+  ${renderRegions(data, serviceLabel)}
 
   <!-- Pricing Factors & Neighborhoods Section -->
   <section id="service-pricing" class="py-20 bg-ivory-100 border-b border-charcoal/5">

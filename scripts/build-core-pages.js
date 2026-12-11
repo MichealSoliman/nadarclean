@@ -54,6 +54,9 @@ function buildHomePage() {
     }
   ];
 
+  const homeContent = require('./home-content');
+  homepageFaqs.push(...homeContent.extraFaqs);
+
   const schemaJson = buildPageGraph([
     getWebSiteEntity(),
     getFAQEntity(homepageFaqs)
@@ -195,9 +198,10 @@ function buildHomePage() {
             <div>
               <label for="quote-district" class="block text-xs font-bold text-charcoal mb-1.5 text-right">المنطقة في جدة:</label>
               <select id="quote-district" class="w-full text-xs sm:text-sm bg-ivory-100 border border-charcoal/10 rounded-xl px-3 py-2.5 text-charcoal focus:ring-2 focus:ring-teal-700 focus:outline-none">
-                <option value="شمال جدة (أبحر، الشاطئ، المحمدية، النعيم)">شمال جدة (أبحر، الشاطئ، المحمدية...)</option>
-                <option value="وسط جدة (الروضة، السلامة، الزهراء، الحمراء)">وسط جدة (الروضة، السلامة، الزهراء...)</option>
-                <option value="شرق وجنوب جدة (الصفا، المروة، السامر، التيسير)">شرق وجنوب جدة (الصفا، السامر...)</option>
+                <option value="شمال جدة (أبحر، الشاطئ، المحمدية، الزهراء، الروضة)">شمال جدة (أبحر، الشاطئ، الزهراء، الروضة...)</option>
+                <option value="وسط جدة (الحمراء، الأندلس، الرويس، العزيزية)">وسط جدة (الحمراء، الأندلس، العزيزية...)</option>
+                <option value="شرق جدة (الصفا، المروة، السامر، الأجواد)">شرق جدة (الصفا، المروة، السامر...)</option>
+                <option value="جنوب جدة (الجامعة، الثغر، الفيحاء، الوزيرية)">جنوب جدة (الجامعة، الثغر، الفيحاء...)</option>
                 <option value="حي آخر بمدينة جدة">حي آخر داخل جدة</option>
               </select>
             </div>
@@ -382,6 +386,24 @@ function buildHomePage() {
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO Guide: شركة تنظيف بجدة (أسعار، أرخص، أفضل، المناطق) -->
+  <section id="jeddah-cleaning-guide" class="py-20 bg-white border-t border-charcoal/5">
+    <div class="container-custom max-w-4xl text-right">
+      <div class="mb-10 space-y-2">
+        <span class="badge-tag">${homeContent.guideTitle}</span>
+      </div>
+      <div class="space-y-12">
+        ${homeContent.sections.map(sec => `
+        <article id="${sec.id}" class="space-y-4">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-800 leading-snug">${sec.h2}</h2>
+          ${(sec.paras || []).map(p => `<p class="text-base text-muted-500 leading-loose text-justify">${p}</p>`).join('')}
+          ${sec.bullets ? `<${sec.ordered ? 'ol' : 'ul'} class="space-y-2.5 text-sm md:text-base text-charcoal pr-5 ${sec.ordered ? 'list-decimal' : 'list-disc'} marker:text-teal-700 marker:font-bold leading-relaxed">${sec.bullets.map(b => `<li>${b}</li>`).join('')}</${sec.ordered ? 'ol' : 'ul'}>` : ''}
+          ${sec.after ? `<p class="text-base text-muted-500 leading-loose text-justify">${sec.after}</p>` : ''}
+        </article>`).join('')}
       </div>
     </div>
   </section>

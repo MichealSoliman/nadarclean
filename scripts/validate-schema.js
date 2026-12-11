@@ -123,8 +123,13 @@ for (const p of pages) {
     }
     const faq = graph.find(e => e['@type'] === 'FAQPage');
     if (!faq) errors.push(`${p.file}: Missing FAQPage entity for homepage`);
-    if (faq && faq.mainEntity.length !== 6) {
-      errors.push(`${p.file}: Homepage FAQPage has ${faq.mainEntity.length} questions (expected 6)`);
+    // يجب أن يطابق عدد الأسئلة في Schema عدد الأسئلة الظاهرة في قسم الأسئلة الشائعة بالصفحة
+    if (faq) {
+      const htmlFull = fs.readFileSync(path.join(ROOT_DIR, p.file), 'utf8');
+      const visible = ((htmlFull.match(/<main[\s\S]*<\/main>/) || [''])[0].match(/<details\b/g) || []).length;
+      if (faq.mainEntity.length !== visible) {
+        errors.push(`${p.file}: Homepage FAQPage has ${faq.mainEntity.length} questions but ${visible} are visible`);
+      }
     }
   }
 
