@@ -56,7 +56,7 @@ function getLocalBusinessEntity() {
     },
     "image": [
       `${SITE_URL}/assets/images/brand/logo.webp`,
-      `${SITE_URL}/assets/images/hero/about.webp`
+      `${SITE_URL}/assets/images/hero/team.webp`
     ],
     "telephone": PHONE_INT,
     "email": EMAIL,

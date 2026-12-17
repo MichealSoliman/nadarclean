@@ -67,3 +67,10 @@ const changed = out.filter(l => !l.startsWith('BACKUP') && !l.endsWith('/'));
 out.filter(l => l.startsWith('BACKUP')).forEach(l => console.log(l));
 console.log(`${DRY ? 'سيتغير' : 'تم رفع'} ${changed.length} ملف من ${files.length}`);
 changed.forEach(f => console.log('  ' + f));
+
+// 4) إبلاغ Bing وغيره بالصفحات المتغيرة (لا يؤثر فشله على النشر)
+if (!DRY) {
+  const { submit, HOST: DOMAIN } = require('./indexnow');
+  const pages = changed.filter(f => /(^|\/)index\.html$/.test(f)).map(f => `https://${DOMAIN}/${f.replace(/index\.html$/, '')}`);
+  submit(pages).then(console.log).catch(e => console.warn('IndexNow: ' + e.message));
+}

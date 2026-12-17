@@ -333,7 +333,7 @@ function buildHomePage() {
         
         <div class="lg:col-span-6 relative">
           <div class="rounded-3xl overflow-hidden shadow-card border-4 border-ivory-100">
-            <img src="/assets/images/hero/about.webp" alt="أدوات ومعدات تنظيف احترافية متكاملة لدى شركة نضار للتنظيف بجدة" width="700" height="500" loading="lazy" class="w-full h-full object-cover">
+            <img src="/assets/images/hero/team.webp" alt="فريق نضار للتنظيف بالزي الرسمي داخل صالة منزل" width="720" height="540" loading="lazy" class="w-full h-full object-cover">
           </div>
         </div>
 
@@ -651,7 +651,7 @@ function buildAboutPage() {
 
         <div class="lg:col-span-6">
           <div class="rounded-3xl overflow-hidden shadow-card border-4 border-ivory-100 aspect-[4/3]">
-            <img src="/assets/images/hero/about.webp" alt="فريق ومعدات نضار للتنظيف بجدة" width="700" height="525" class="w-full h-full object-cover">
+            <img src="/assets/images/hero/team.webp" alt="فريق شركة نضار للتنظيف بجدة أثناء العمل" width="720" height="540" class="w-full h-full object-cover">
           </div>
         </div>
 
