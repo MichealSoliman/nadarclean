@@ -83,6 +83,8 @@ AddType font/woff2 .woff2
     # D. Redirect explicit .html requests to clean trailing-slash directory (except 404.html)
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/([^.]+)\.html [NC]
     RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+    # Google Search Console ownership file must be served as-is (do not remove)
+    RewriteCond %{REQUEST_URI} !^/google[0-9a-z]+\.html$ [NC]
     RewriteRule ^ /%1/ [R=301,L]
 
     # E. Ensure Trailing Slash for Non-File URLs
