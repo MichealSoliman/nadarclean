@@ -62,7 +62,7 @@ module.exports = {
         'نوع المعالجة: تلميع كريستال فقط، أم جلي كامل مع تسوية فواصل.',
         'السلالم تُحسب بعدد الدرجات لأنها عمل يدوي أكثر.'
       ],
-      after: 'أرسل صوراً قريبة للرخام والمساحة التقريبية عبر واتساب ليصلك السعر. ويُطلب الجلي كثيراً مع <a href="/villa-cleaning/" class="text-teal-700 font-bold hover:underline">تنظيف الفلل</a> و<a href="/building-cleaning/" class="text-teal-700 font-bold hover:underline">تنظيف العماير</a>.'
+      after: 'أرسل صوراً قريبة للرخام والمساحة التقريبية عبر واتساب ليصلك السعر. ويُطلب الجلي كثيراً مع <a href="/villa-cleaning/" class="text-teal-700 font-bold hover:underline">تنظيف الفلل</a> و<a href="/building-cleaning/" class="text-teal-700 font-bold hover:underline">تنظيف العمائر</a>.'
     }
   ],
 
@@ -91,7 +91,7 @@ module.exports = {
 
   relatedLinks: [
     { slug: 'villa-cleaning', anchor: 'تنظيف الفلل' },
-    { slug: 'building-cleaning', anchor: 'تنظيف العماير والسلالم' },
+    { slug: 'building-cleaning', anchor: 'تنظيف العمائر والسلالم' },
     { slug: 'post-construction-cleaning', anchor: 'التنظيف بعد التشطيب' },
     { slug: 'deep-cleaning', anchor: 'التنظيف العميق' }
   ]

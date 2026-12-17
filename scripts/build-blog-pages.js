@@ -594,7 +594,7 @@ function buildSingleBlogArticle(data) {
       ${relatedServices.length ? `
       <aside class="mt-12 p-6 rounded-2xl bg-mint/40 border border-teal-700/15">
         <div class="font-extrabold text-emerald-800 text-lg mb-1">تحتاج من يقوم بالمهمة عنك؟</div>
-        <p class="text-sm text-muted-500 mb-4">فريق نضار يقدم هذه الخدمات في كل أحياء جدة، والأسعار تبدأ من 150 ريال وتتحدد بعد المعاينة.</p>
+        <p class="text-sm text-muted-500 mb-4">نضار <a href="/" class="text-teal-700 font-bold hover:underline">شركة تنظيف بجدة</a> تقدم هذه الخدمات في <a href="/areas/" class="text-teal-700 font-bold hover:underline">كل أحياء جدة</a>، و<a href="/pricing/" class="text-teal-700 font-bold hover:underline">الأسعار تبدأ من 150 ريال</a> وتتحدد بعد المعاينة.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${relatedServices.map(sv => `
           <a href="/${sv.slug}/" class="flex items-center gap-3 p-4 rounded-xl bg-white border border-charcoal/5 hover:border-teal-700/30 transition group">
@@ -669,6 +669,18 @@ function buildSingleBlogArticle(data) {
 }
 
 Object.assign(articlesData, loadBlogContent());
+
+// ربط المقالات الأقدم بصفحات الخدمات المناسبة (المقالات الجديدة تحدد services في ملفاتها)
+const legacyArticleServices = {
+  'home-cleaning-guide-jeddah': ['house-cleaning', 'deep-cleaning'],
+  'how-to-clean-sofas': ['sofa-cleaning', 'majlis-cleaning'],
+  'house-cleaning-prices-jeddah': ['house-cleaning', 'apartment-cleaning', 'villa-cleaning', 'building-cleaning'],
+  'tile-grout-cleaning': ['bathroom-cleaning', 'kitchen-cleaning'],
+  'post-construction-cleaning-jeddah': ['post-construction-cleaning', 'marble-polishing']
+};
+for (const [slug, services] of Object.entries(legacyArticleServices)) {
+  if (articlesData[slug] && !articlesData[slug].services) articlesData[slug].services = services;
+}
 
 function run() {
   console.log(`Building Blog Index and ${Object.keys(articlesData).length} articles...`);

@@ -8,7 +8,9 @@
     "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
     "build": "npm run build:html && npm run build:css",
     "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch",
-    "serve": "npx -y serve . -l 3000"
+    "serve": "npx -y serve . -l 3000",
+    "deploy:check": "node ./scripts/deploy.js --check",
+    "deploy": "node ./scripts/deploy.js"
   },
   "keywords": [],
   "author": "",

@@ -17,7 +17,7 @@ module.exports = {
       bullets: [
         `<strong>للبيوت:</strong> ${link('/house-cleaning/', 'تنظيف المنازل')}، ${link('/villa-cleaning/', 'تنظيف الفلل والقصور')}، ${link('/apartment-cleaning/', 'تنظيف الشقق قبل السكن وبعده')}، و${link('/deep-cleaning/', 'التنظيف العميق')}.`,
         `<strong>للمفروشات:</strong> ${link('/sofa-cleaning/', 'غسيل الكنب')}، ${link('/majlis-cleaning/', 'تنظيف المجالس')}، ${link('/carpet-cleaning/', 'غسيل السجاد والموكيت')}، و${link('/curtain-cleaning/', 'غسيل الستائر')} في مكانها.`,
-        `<strong>للمنشآت:</strong> ${link('/office-cleaning/', 'تنظيف المكاتب والشركات')}، ${link('/building-cleaning/', 'تنظيف العماير')}، ${link('/hospital-cleaning/', 'تعقيم العيادات والمراكز الطبية')}، و${link('/glass-facade-cleaning/', 'تنظيف الواجهات الزجاجية')}.`,
+        `<strong>للمنشآت:</strong> ${link('/office-cleaning/', 'تنظيف المكاتب والشركات')}، ${link('/building-cleaning/', 'تنظيف العمائر')}، ${link('/hospital-cleaning/', 'تعقيم العيادات والمراكز الطبية')}، و${link('/glass-facade-cleaning/', 'تنظيف الواجهات الزجاجية')}.`,
         `<strong>خدمات تخصصية:</strong> ${link('/ac-cleaning/', 'غسيل المكيفات')}، ${link('/marble-polishing/', 'جلي الرخام')}، ${link('/post-construction-cleaning/', 'التنظيف بعد التشطيب')}، ${link('/steam-cleaning/', 'التنظيف بالبخار')}، ${link('/kitchen-cleaning/', 'المطابخ')} و${link('/bathroom-cleaning/', 'الحمامات')}.`
       ]
     },

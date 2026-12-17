@@ -77,7 +77,7 @@ module.exports = {
   ],
 
   relatedLinks: [
-    { slug: 'building-cleaning', anchor: 'تنظيف العماير' },
+    { slug: 'building-cleaning', anchor: 'تنظيف العمائر' },
     { slug: 'office-cleaning', anchor: 'تنظيف المكاتب والشركات' },
     { slug: 'villa-cleaning', anchor: 'تنظيف الفلل' },
     { slug: 'post-construction-cleaning', anchor: 'التنظيف بعد التشطيب' }

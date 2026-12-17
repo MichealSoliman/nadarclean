@@ -135,6 +135,24 @@ function buildAreaPage(area) {
     </div>
   </section>
 
+  ${area.focus ? `
+  <!-- Neighborhoods with real search demand -->
+  <section id="area-focus" class="py-20 bg-mint/30 border-b border-charcoal/5">
+    <div class="container-custom text-right">
+      <div class="max-w-3xl mb-10 space-y-2">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-800">ماذا تحتاج البيوت في أحياء ${area.name}؟</h2>
+        <p class="text-muted-500 text-sm">توصيات عامة حسب طبيعة كل حي، ويتحدد المطلوب فعلياً بعد معاينة المكان أو صوره.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        ${area.focus.map(f => `
+        <div class="bg-white p-6 rounded-2xl border border-charcoal/5 shadow-soft">
+          <h3 class="font-bold text-emerald-800 text-lg mb-2">شركة تنظيف في حي ${f.name}</h3>
+          <p class="text-sm text-muted-500 leading-relaxed">${f.text}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>` : ''}
+
   <!-- Challenges -->
   <section id="area-challenges" class="py-20 bg-ivory-100 border-b border-charcoal/5">
     <div class="container-custom text-right">
@@ -177,7 +195,7 @@ function buildAreaPage(area) {
         </a>`;
         }).join('')}
       </div>
-      <p class="text-sm text-muted-500 mt-8">وجميع خدماتنا الأخرى متاحة أيضاً في ${area.name}؛ تصفح ${link('/services/', 'دليل خدمات التنظيف الكامل')}.</p>
+      <p class="text-sm text-muted-500 mt-8 leading-loose">«نضار» ${link('/', 'شركة تنظيف بجدة')} تخدم كل مناطق المدينة، وجميع خدماتنا متاحة في ${area.name}: إن كنت تريد تنظيف بيتك بالكامل فابدأ من ${link('/house-cleaning/', 'شركة تنظيف منازل بجدة')}، ولملاك العقارات خدمة ${link('/building-cleaning/', 'شركة تنظيف عمائر بجدة')}، أو تصفح ${link('/services/', 'دليل خدمات التنظيف الكامل')} و${link('/pricing/', 'أسعار التنظيف بجدة')}.</p>
     </div>
   </section>
 

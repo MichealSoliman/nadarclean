@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nadarclean.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/contact/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/services/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/areas/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/areas/north-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -112,17 +112,17 @@
   </url>
   <url>
     <loc>https://nadarclean.com/areas/central-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://nadarclean.com/assets/images/services/apartment-cleaning.webp</image:loc>
-      <image:title>شركة تنظيف وسط جدة — نضار | تنظيف شقق ومكاتب وعماير الحمراء والعزيزية</image:title>
+      <image:title>شركة تنظيف وسط جدة — نضار | تنظيف شقق ومكاتب وعمائر الحمراء والعزيزية</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://nadarclean.com/areas/east-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/areas/south-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -142,7 +142,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/house-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/villa-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/apartment-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -172,17 +172,17 @@
   </url>
   <url>
     <loc>https://nadarclean.com/office-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://nadarclean.com/assets/images/services/office-cleaning.webp</image:loc>
-      <image:title>شركة تنظيف مكاتب بجدة — نضار | عقود نظافة شركات بعد الدوام</image:title>
+      <image:title>شركة تنظيف مكاتب بجدة — نضار | عقود تنظيف مكاتب وشركات بعد الدوام</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://nadarclean.com/steam-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -192,7 +192,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/sofa-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/carpet-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/majlis-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -222,7 +222,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/kitchen-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -232,7 +232,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/bathroom-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/post-construction-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -252,7 +252,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/deep-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/hospital-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -272,17 +272,17 @@
   </url>
   <url>
     <loc>https://nadarclean.com/building-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://nadarclean.com/assets/images/services/building-cleaning.webp</image:loc>
-      <image:title>شركة تنظيف عماير بجدة — نضار | عقود نظافة دورية للعمائر واتحادات الملاك</image:title>
+      <image:title>شركة تنظيف عمائر بجدة — نضار | عقود نظافة دورية للعمائر واتحادات الملاك</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://nadarclean.com/ac-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -292,7 +292,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/marble-polishing/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/glass-facade-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -312,7 +312,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/curtain-cleaning/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -322,7 +322,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/home-cleaning-guide-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -342,7 +342,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/how-to-clean-sofas/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -352,7 +352,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/house-cleaning-prices-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -362,7 +362,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/tile-grout-cleaning/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -372,7 +372,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/post-construction-cleaning-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -382,7 +382,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/apartment-move-in-cleaning-checklist/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -392,7 +392,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/house-cleaning-before-ramadan/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -402,17 +402,17 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/remove-coffee-tea-stains/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://nadarclean.com/assets/images/services/sofa-cleaning.webp</image:loc>
-      <image:title>طريقة إزالة بقع القهوة والشاي من الكنب والسجاد (الجديدة والقديمة)</image:title>
+      <image:title>إزالة بقع القهوة والشاي من السجاد والكنب: 4 خطوات فورية وخلطة منزلية</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://nadarclean.com/blog/remove-humidity-smell-home/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -422,7 +422,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/remove-limescale-bathroom/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -432,7 +432,7 @@
   </url>
   <url>
     <loc>https://nadarclean.com/blog/when-to-clean-ac-jeddah/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>

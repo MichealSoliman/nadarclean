@@ -16,7 +16,7 @@ module.exports = {
   guideSections: [
     {
       id: 'office-contracts',
-      h2: 'عقود تنظيف المكاتب: أي جدول يناسب شركتك؟',
+      h2: 'عقود تنظيف مكاتب بجدة: أي جدول يناسب شركتك؟',
       paras: ['يختلف احتياج كل منشأة بحسب عدد الموظفين والزوار وطبيعة العمل. هذه الخيارات الأكثر طلباً:'],
       bullets: [
         '<strong>زيارات يومية:</strong> للمكاتب كثيرة الحركة والمعارض وصالات استقبال العملاء؛ تفريغ النفايات، تنظيف الحمامات والبوفيه، مسح الأسطح والأرضيات.',
@@ -75,7 +75,7 @@ module.exports = {
   relatedLinks: [
     { slug: 'glass-facade-cleaning', anchor: 'تنظيف الواجهات الزجاجية' },
     { slug: 'carpet-cleaning', anchor: 'غسيل موكيت المكاتب' },
-    { slug: 'building-cleaning', anchor: 'تنظيف العماير والمباني' },
+    { slug: 'building-cleaning', anchor: 'تنظيف العمائر والمباني' },
     { slug: 'ac-cleaning', anchor: 'غسيل مكيفات المكاتب' }
   ]
 };

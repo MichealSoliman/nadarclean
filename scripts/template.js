@@ -26,7 +26,7 @@ const serviceCategories = [
   {
     id: 'commercial',
     title: 'تجاري وعمائر',
-    desc: 'مكاتب، عماير، مستشفيات وواجهات',
+    desc: 'مكاتب، عمائر، مستشفيات وواجهات',
     slugs: ['office-cleaning', 'building-cleaning', 'hospital-cleaning', 'glass-facade-cleaning']
   },
   {
@@ -87,11 +87,11 @@ const servicesList = [
   },
   {
     slug: 'building-cleaning',
-    name: 'تنظيف عماير',
-    title: 'شركة تنظيف عماير بجدة',
+    name: 'تنظيف عمائر',
+    title: 'شركة تنظيف عمائر بجدة',
     category: 'commercial',
     icon: 'building',
-    desc: 'صيانة ونظافة دورية للعماير السكنية تشمل جلي سلالم الرخام، تنظيف المداخل، المصاعد، ومواقف السيارات.'
+    desc: 'صيانة ونظافة دورية للعمائر السكنية تشمل جلي سلالم الرخام، تنظيف المداخل، المصاعد، ومواقف السيارات.'
   },
   {
     slug: 'hospital-cleaning',
@@ -103,7 +103,7 @@ const servicesList = [
   },
   {
     slug: 'glass-facade-cleaning',
-    name: 'واجهات زجاجية',
+    name: 'تنظيف واجهات زجاجية',
     title: 'تنظيف واجهات زجاجية بجدة',
     category: 'commercial',
     icon: 'glass',
@@ -585,7 +585,7 @@ function renderFooter(customWhatsAppUrl) {
             <li><a href="/house-cleaning/" class="hover:text-teal-400 transition">تنظيف منازل بجدة</a></li>
             <li><a href="/villa-cleaning/" class="hover:text-teal-400 transition">تنظيف فلل بجدة</a></li>
             <li><a href="/apartment-cleaning/" class="hover:text-teal-400 transition">تنظيف شقق بجدة</a></li>
-            <li><a href="/building-cleaning/" class="hover:text-teal-400 transition">تنظيف عماير بجدة</a></li>
+            <li><a href="/building-cleaning/" class="hover:text-teal-400 transition">تنظيف عمائر بجدة</a></li>
             <li><a href="/office-cleaning/" class="hover:text-teal-400 transition">تنظيف مكاتب بجدة</a></li>
             <li><a href="/hospital-cleaning/" class="hover:text-teal-400 transition">تنظيف مستشفيات بجدة</a></li>
             <li><a href="/glass-facade-cleaning/" class="hover:text-teal-400 transition">تنظيف واجهات زجاجية</a></li>
